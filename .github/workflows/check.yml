@@ -48,10 +48,12 @@ jobs:
 
       - name: Run monitor script
         # GitHubのSecretsに登録した値をプログラムに渡す設定
+        # 通知を再開するには DRY_RUN を false に変える
         env:
           LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }} # ←これが必要です
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DRY_RUN: "true"
         run: python monitor.py

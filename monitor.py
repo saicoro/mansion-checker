@@ -9,6 +9,7 @@ DISCORD_URL = os.getenv("DISCORD_WEBHOOK_URL")
 EMAIL_USER = os.getenv("EMAIL_USER")
 EMAIL_PASS = os.getenv("EMAIL_PASS")
 EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER")
+DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"
 
 # --- 監視対象リスト ---
 TARGET_SITES = [
@@ -18,8 +19,11 @@ TARGET_SITES = [
 def send_notifications(site_name, site_url):
     """発見時にDiscordとメールで一斉通知する"""
     message = f"【予約空き発見！】\n物件：{site_name}\n\n今すぐ予約：\n{site_url}"
-    
-    # 【デバッグ用】今の設定値をログに強制表示
+
+    if DRY_RUN:
+        print(f"[DRY_RUN] 通知スキップ: {site_name} ({site_url})")
+        return
+
     print(f"--- 通知テスト開始 ---")
     print(f"DISCORD_URLの設定値: {'設定あり' if DISCORD_URL else '未設定(None)'}")
     print(f"EMAIL_USERの設定値: {'設定あり' if EMAIL_USER else '未設定(None)'}")
